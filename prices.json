@@ -1,0 +1,19 @@
+{
+  "page": "$1",
+  "cap": "$10",
+  "changeDays": "7 days",
+  "extraBoxes": "150",
+  "minimumAdd": "$3",
+  "add10Pay": "$10",
+  "add10Get": "$11",
+  "add20Pay": "$20",
+  "add20Get": "$24",
+  "moneyBackWindow": "1 hour",
+  "moneyBackTimes": "3 times",
+  "moneyBackDays": "30 days",
+  "exampleW9": "Free",
+  "examplePermissionSlip": "Free",
+  "exampleW4": "$2",
+  "exampleFL150": "$3",
+  "exampleRental12": "$9"
+}
