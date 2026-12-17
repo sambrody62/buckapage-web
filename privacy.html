@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy: Buck a Page</title>
-  <meta name="description" content="What Buck a Page keeps, what it doesn't, and who helps us run it. Your forms and saved info stay on your device.">
+  <meta name="description" content="What Buck a Page keeps, what it doesn't, and who helps us run it. With a free account, your forms and info are saved to it.">
   <link rel="canonical" href="https://buckapage.com/privacy">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Buck a Page">
   <meta property="og:title" content="Privacy policy: Buck a Page">
-  <meta property="og:description" content="Your forms and saved info stay on your device. Here is what we keep and why.">
+  <meta property="og:description" content="What we keep, what we don't, and why. The AI never sees your private numbers.">
   <meta property="og:url" content="https://buckapage.com/privacy">
   <meta property="og:image" content="https://buckapage.com/img/og.png?v=1">
   <meta property="og:image:alt" content="The Buck a Page logo next to a filled-in W-4 form.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy policy: Buck a Page">
-  <meta name="twitter:description" content="Your forms and saved info stay on your device. Here is what we keep and why.">
+  <meta name="twitter:description" content="What we keep, what we don't, and why. The AI never sees your private numbers.">
   <meta name="twitter:image" content="https://buckapage.com/img/og.png?v=1">
   <meta name="theme-color" content="#33569a">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -42,15 +42,17 @@
 
   <main id="main" class="wrap narrow legal">
     <section class="hero" aria-labelledby="title">
-      <p class="draft" role="note">Draft — to be reviewed by a lawyer before launch.</p>
+      <p class="draft" role="note">Draft — to be reviewed by a lawyer before launch. Parts marked "Changed" are new for saving to your account (December 16, 2026).</p>
       <h1 id="title">Privacy policy</h1>
       <p class="muted">Last updated: December 16, 2026</p>
-      <p class="lead">Your forms and saved info stay on your phone or computer. We keep only what we need to run your account and your money.</p>
+      <!-- LAWYER: changed for "save to your account". Before, everything stayed on the device. Now a signed-in person's forms, papers, signatures and details are saved to her account (Supabase database and file storage, private to her). Changed again (2026-12-16, Sam's decision): her private numbers (SSN, EIN, driver's license) are now saved to her account too, encrypted by our server (AES-256-GCM with a server-held key) before they are stored; they are never sent to the AI. -->
+      <p class="lead"><span class="changed">Changed</span> Without an account, your forms and saved info stay on your phone or computer. With a free account, they are saved to your account so you can use them anywhere. Private numbers are saved locked, and the AI never sees them.</p>
     </section>
 
     <h2>The short version</h2>
     <ul class="checks">
-      <li>Your forms, papers, signatures and saved info stay on your device.</li>
+      <li><span class="changed">Changed</span> Signed in, your forms, papers, signatures and saved info are saved to your account. Signed out, they stay on your device.</li>
+      <li><span class="changed">Changed</span> Private numbers, like your Social Security number, are never sent to the AI. When you're signed in, they are saved locked in your account.</li>
       <li>When you use AI, our server and our AI company see what that one job needs. Our server doesn't save it.</li>
       <li>We keep your email, your balance, and your money history.</li>
       <li>No ads. We don't sell your data. No outside tracking or analytics.</li>
@@ -58,14 +60,23 @@
     </ul>
 
     <h2>What stays on your device</h2>
-    <p>These live only on your phone or computer, in the app's own storage. We never get a copy to keep:</p>
+    <!-- LAWYER: changed 2026-12-16. Private numbers used to stay on the device only. Now, signed in, they go to our server, which encrypts them with its own key and keeps them in a table only the server can reach. The app shows them on any device where she signs in. The AI only ever gets placeholders like [SSN]. -->
+    <p><span class="changed">Changed</span> Private numbers (your Social Security number, business tax ID and driver's license) are never sent to the AI. When you're not signed in, they stay on your phone or computer. When you're signed in, they are saved locked in your account, so they show up on any phone or computer where you sign in.</p>
+    <p>When you're not signed in, everything else stays on your device too, in the app's own storage. Backups you make are files you keep.</p>
+
+    <h2>What is saved to your account <span class="changed">Changed</span></h2>
+    <!-- LAWYER: new section. Rows live in Supabase Postgres (public.saved_details, saved_papers, saved_forms, saved_signatures) under row-level security: each person can only read and write her own. Files live in a private Supabase Storage bucket, one folder per person. 20 MB a file, 250 MB a person. Deletes are kept as markers for 30 days so other devices delete too, then purged. A paper's picture or a form's PDF can itself show a private number; the app hides private numbers in the words it saves, but not inside the picture or PDF (Sam's decision 2026-12-16: files are saved as they are, and the app tells her once). -->
+    <p>When you're signed in, the app saves these to your account, so they show up on any phone or computer where you sign in:</p>
     <ul>
-      <li>The forms you open and fill in.</li>
-      <li>Papers you add (like a letter or a bill) and the facts read from them.</li>
+      <li>The forms you open, and what you filled in so far.</li>
+      <li>Papers you add (like a letter or a bill), the facts read from them, and the notes and instructions you add to a form.</li>
       <li>Your signatures.</li>
-      <li>Your saved details, like your name and address. Private numbers, like your Social Security number, stay on the device too.</li>
+      <li>Your saved details, like your name and address. Any private number in the words is hidden first.</li>
+      <li><span class="changed">Changed</span> Your private numbers, saved locked: our server locks them with its own key before they are kept. The AI never sees them.</li>
     </ul>
-    <p>Backups you make are files you keep. To clear this info, tap <strong>You</strong>, then <strong>Remove my info from this device</strong>.</p>
+    <p><span class="changed">Changed</span> A picture of a paper, or a form you open, is saved as it is. Numbers printed on a paper are in the picture too.</p>
+    <p>Only you can see them. When you delete something, it is deleted from your other devices too, and from our records within 30 days. Your account holds up to 250 MB.</p>
+    <p>To clear this phone or computer only, tap <strong>You</strong>, then <strong>Remove my info from this device</strong>. Copies in your account stay there. <strong>Delete my account</strong> removes those.</p>
 
     <h2>What is sent during an AI job</h2>
     <p>When you use AI fill, AI questions, or ask the AI to read a paper or a photo, the app sends our server only what that job needs:</p>
@@ -81,7 +92,7 @@
     <!-- TODO: confirm with Anthropic how long API inputs and outputs are kept for our account, and name the number here. -->
 
     <h2>What we keep in our database</h2>
-    <p>We keep this so your account and money work. None of it is what your forms say. Our server clears out old records every hour.</p>
+    <p>We keep this so your account and money work. None of it is what your forms say (what you save to your account is listed above). Our server clears out old records every hour.</p>
     <ul>
       <li><strong>Your account:</strong> a random account number, the day you joined, your balance, whether you still have your free first page, and when you used Money back (to count the 3 in 30 days).</li>
       <li><strong>Your money history:</strong> each time you add money, use AI fill, get money back, or a card payment is taken back. It has the amount, the date, and for AI fills which page numbers it covered (like pages 1, 3 and 4). It doesn't say which form.</li>
@@ -95,7 +106,7 @@
     <p>The company that hosts our server also sees your internet address in its own network logs, like every website does.</p>
 
     <h2>Signing in</h2>
-    <p>You only sign in to use AI help. Sign in with an emailed link. Apple and Google sign-in are coming soon. There are no passwords. Our sign-in system (Supabase) keeps your email address and your sign-in sessions.</p>
+    <p><span class="changed">Changed</span> You sign in to use AI help and to save your things to your account. Sign in with an emailed link. Apple and Google sign-in are coming soon. There are no passwords. Our sign-in system (Supabase) keeps your email address and your sign-in sessions.</p>
     <p>If you don't use the app for 30 minutes, or you close the page, it signs you out, unless you tick <strong>Keep me signed in on this device</strong>.</p>
     <!-- TODO: hosted Supabase Auth also records sign-in events, and may keep the internet address and device type of each session. Check the hosted plan and list it here. Also name who sends the sign-in emails once picked. -->
 
@@ -125,13 +136,13 @@
       <li>Follow the steps on our <a href="/delete-account">delete account page</a>.</li>
       <li>Email <a href="mailto:help@buckapage.com">help@buckapage.com</a> from the email you sign in with. We'll delete it and write back within 7 days.</li>
     </ul>
-    <p>We delete your sign-in, your balance, your money history and your paid pages. The app also removes your info from the device you delete from. What we keep after that is listed above under "Card payments" and "Deleted accounts". Money left on your balance can't be given back after you delete. If deleting doesn't work, nothing is lost, and you can try again.</p>
+    <p><span class="changed">Changed</span> We delete your sign-in, everything saved to your account (forms, papers, signatures and details), your balance, your money history and your paid pages. The app also removes your info from the device you delete from. What we keep after that is listed above under "Card payments" and "Deleted accounts". Money left on your balance can't be given back after you delete. If deleting doesn't work, nothing is lost, and you can try again.</p>
 
     <h2>Children</h2>
     <p>Buck a Page is not for children under 13. If you think a child under 13 made an account, email us and we'll delete it.</p>
 
     <h2>Keeping it safe</h2>
-    <p>Everything moves over a secure connection. Only our server can read the money records. Each person can only ever see their own account.</p>
+    <p>Everything moves over a secure connection. Only our server can read the money records. Each person can only ever see their own account and what is saved to it.</p>
 
     <h2>Changes</h2>
     <p>If we change this policy, we'll update the date at the top. For a big change, we'll tell you in the app before it starts.</p>

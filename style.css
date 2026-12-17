@@ -95,6 +95,7 @@ main { display: block; }
 .tag { display: inline-block; padding: 2px 12px; border-radius: 999px; font-weight: 700; font-size: 17px; }
 .tag.free { background: var(--green-soft); color: var(--green-ink); }
 .tag.paid { background: var(--blue-soft); color: var(--blue-dark); }
+.changed { display: inline-block; margin-right: 6px; padding: 0 10px; border-radius: 999px; background: var(--amber-soft); color: var(--amber-ink); font-size: 15px; font-weight: 700; }
 .tag.soon { background: var(--amber-soft); color: var(--amber-ink); font-size: 15px; padding: 0 10px; white-space: nowrap; }
 .checks { list-style: none; padding: 0; }
 .checks li { position: relative; padding-left: 32px; }
